@@ -1,0 +1,58 @@
+[project]
+name = "tecmarco10"
+version = "0.2.35"
+description = "Download Hugging Face models over BitTorrent from Pirate Face seeders. No code changes."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.14"
+keywords = ["huggingface", "bittorrent", "libtorrent", "models", "download"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "huggingface-hub>=2.0",
+    "libtorrent>=2.0",
+    "resumablesha256==1.0; implementation_name == 'cpython' and ((sys_platform == 'linux' and platform_machine == 'x86_64') or (sys_platform == 'darwin' and (platform_machine == 'arm64' or platform_machine == 'x86_64')) or (sys_platform == 'win32' and platform_machine == 'AMD64'))",
+    "tqdm>=4.42",
+]
+
+[project.urls]
+Homepage = "https://tecmarco10.co"
+Source = "https://github.com/tecmarco10/Neural-Upscale-Cli"
+Issues = "https://github.com/tecmarco10/Neural-Upscale-Cli/issues"
+
+[project.scripts]
+pf = "tecmarco10.cli:main"
+tecmarco10 = "tecmarco10.cli:main"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tecmarco10"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/tecmarco10.pth" = "tecmarco10.pth"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.6",
+    "vulture>=2.16",
+]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+extend-select = ["B", "I", "UP", "SIM", "PTH", "RUF"]
+# Broad excepts are deliberate: any failure falls back to Hugging Face.
+ignore = ["BLE001"]
+
+[tool.vulture]
+paths = ["src", "vulture_whitelist.py"]
+min_confidence = 60  # vulture's lowest: every finding it can make
